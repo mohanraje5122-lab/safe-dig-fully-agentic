@@ -1,0 +1,79 @@
+.\start-all.bat
+
+--====================================================================================================
+
+Start the application Open four separate terminals, each starting in the safe-dig-agent folder:
+# Terminal 1: API
+cd backend
+.venv\Scripts\python -m uvicorn app.api.main:app --port 8010
+
+# Terminal 2: Agent worker (nothing is processed without this)
+cd backend
+.venv\Scripts\python -m app.orchestrator.worker
+
+# Terminal 3: React UI
+cd frontend
+npm run dev
+
+# Terminal 4: Demo client (test receiver), run from the safe-dig-agent folder itself
+backend\.venv\Scripts\python -m uvicorn demo_client.app:app --port 8100
+
+--=====================================================================================================
+Email	admin@safedig.local
+Password	SafeDig@2026
+
+--=====================================================================================================
+
+
+Step 1 – Clone the code In Visual Studio Code, press Ctrl+Shift+P, choose Git: Clone, and paste the link above. When asked, sign in with your JitLocker username and password.
+
+Step 2 – Create the database Change the path to match your PostgreSQL version:
+& "C:\Program Files\PostgreSQL\18\bin\psql.exe" -U postgres -c "CREATE DATABASE safedig_agent"
+
+Step 3 – Set up the backend Replace YOUR_PASSWORD with your own PostgreSQL password:
+cd safe-dig-agent\backend
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\python scripts\setup_env.py --database-url "postgresql://postgres:YOUR_PASSWORD@localhost:5432/safedig_agent"
+.venv\Scripts\python scripts\migrate.py
+•	setup_env.py creates a new .env file.
+•	migrate.py creates the tables and procedures, and prints the admin password only once, so please save it.
+•	If your password contains @, : or /, write them as %40, %3A and %2F in the link.
+
+Step 4 – Set up the frontend
+cd ..\frontend
+npm install
+
+Step 5 – Start the application Open four separate terminals, each starting in the safe-dig-agent folder:
+# Terminal 1: API
+cd backend
+.venv\Scripts\python -m uvicorn app.api.main:app --port 8010
+
+# Terminal 2: Agent worker (nothing is processed without this)
+cd backend
+.venv\Scripts\python -m app.orchestrator.worker
+
+# Terminal 3: React UI
+cd frontend
+npm run dev
+
+# Terminal 4: Demo client (test receiver), run from the safe-dig-agent folder itself
+backend\.venv\Scripts\python -m uvicorn demo_client.app:app --port 8100
+
+Step 6 – Sign in Open http://localhost:5173 and sign in with admin@safedig.local and the saved password. You will then be asked to set a new password.
+
+Step 7 – Configure in Admin
+•	Integration: set Endpoint URL to http://localhost:8100/api/safedig/upload, keep Option 1 (Base64), and save.
+•	Email & Paths: add a mailbox, or add an empty folder under Folders.
+•	AI Settings (optional): enter your own Azure OpenAI endpoint and key, then press Save and test. Without AI, the rules, OCR and colour scanning still run.
+
+Step 8 – Test it
+1.	Copy a PDF into that folder, named OrderNo_DocumentName_UserId.pdf, for example 500*****58_Gas_ADMIN.pdf.
+2.	Follow it in Live Monitor.
+3.	Open Order Summary, confirm the answers and press Upload.
+4.	The result appears at http://localhost:8100.
+--========================================================================================================================
+
+https://clap.changepond.com/
+debasis.p@changepond.com
+Debasis@123
